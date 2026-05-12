@@ -1,0 +1,3593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven - Premium Coffee Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6F4E37;
+            --secondary-color: #D2B48C;
+            --accent-color: #C04000;
+            --light-color: #F5F5DC;
+            --dark-color: #3E2723;
+            --text-color: #333;
+            --white: #FFFFFF;
+            --success-color: #4CAF50;
+            --cart-color: #FF5722;
+            --admin-color: #2C3E50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--dark-color);
+            color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--cart-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/photo/4ff37c89df5123f84ea3428f584cc533.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #a03700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            margin-left: 10px;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--accent-color);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* Menu Section */
+        .menu {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+        
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .menu-item:hover .menu-img img {
+            transform: scale(1.1);
+        }
+        
+        .menu-content {
+            padding: 20px;
+        }
+        
+        .menu-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .menu-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        .add-to-cart {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .menu-tags {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .menu-tag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .menu-tag.vegetarian {
+            background-color: #4CAF50;
+        }
+        
+        .menu-tag.vegan {
+            background-color: #8BC34A;
+        }
+        
+        .menu-tag.gluten-free {
+            background-color: #FFC107;
+            color: #333;
+        }
+        
+        .menu-tag.new {
+            background-color: #F44336;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h2 {
+            margin: 0;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--accent-color);
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .cart-item-quantity button {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .cart-item-quantity input {
+            width: 30px;
+            height: 25px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-left: none;
+            border-right: none;
+        }
+        
+        .cart-remove {
+            background: none;
+            border: none;
+            color: #F44336;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+        
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .cart-checkout {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .cart-checkout:hover {
+            background-color: #a03700;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+        
+        .cart-empty i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+        }
+        
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--secondary-color);
+            opacity: 0.2;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #555;
+            padding-left: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Locations Section */
+        .locations {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .location-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .location-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .location-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .location-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .location-content {
+            padding: 20px;
+        }
+        
+        .location-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .location-content p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .location-content i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .contact-info h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-right: 15px;
+            width: 30px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            background: linear-gradient(rgba(111, 78, 55, 0.9), rgba(111, 78, 55, 0.9)), url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+        
+        .newsletter-form button {
+            padding: 15px 30px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #a03700;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Order Online Section */
+        .order-online {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+        
+        .order-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .order-tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            color: #777;
+            transition: all 0.3s ease;
+        }
+        
+        .order-tab.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+        
+        .order-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .order-form {
+            display: none;
+        }
+        
+        .order-form.active {
+            display: block;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-item-info {
+            flex: 1;
+        }
+        
+        .order-item-info h4 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .order-item-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .order-item-price {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-right: 15px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-control button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background-color: var(--white);
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .quantity-control input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-left: none;
+            border-right: none;
+        }
+        
+        .order-summary {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+        
+        /* Events Section */
+        .events {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .event-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .event-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .event-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .event-content {
+            padding: 20px;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .event-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .event-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        /* Admin Section */
+        .admin-login {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            display: none;
+        }
+        
+        .admin-login.active {
+            display: flex;
+        }
+        
+        .login-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-form h2 {
+            margin-bottom: 20px;
+            color: var(--admin-color);
+            text-align: center;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .login-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--admin-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .login-form .error-message {
+            color: #F44336;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        /* Admin Dashboard Animations */
+        .admin-dashboard {
+            display: none;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .admin-dashboard.active {
+            display: block;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .admin-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .admin-nav button {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .admin-nav button.active {
+            background-color: var(--admin-color);
+            color: white;
+            border-color: var(--admin-color);
+        }
+        
+        .admin-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .admin-section {
+            display: none;
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .orders-table {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            animation: slideUp 0.7s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .orders-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .orders-table th, .orders-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .orders-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .orders-table tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.02);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-badge.pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .status-badge.completed {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        .status-badge.cancelled {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+        
+        .order-type-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        .order-type-badge.online {
+            background-color: #E3F2FD;
+            color: #1565C0;
+        }
+        
+        .order-type-badge.inshop {
+            background-color: #F3E5F5;
+            color: #7B1FA2;
+        }
+        
+        .menu-management {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .menu-management h3 {
+            margin-bottom: 20px;
+            color: var(--admin-color);
+        }
+        
+        .menu-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .menu-form .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .menu-form .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .menu-form input, .menu-form select, .menu-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .menu-form button {
+            grid-column: 1 / -1;
+            padding: 12px;
+            background-color: var(--admin-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .menu-items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .menu-items-table th, .menu-items-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .menu-items-table th {
+            background-color: #f8f9fa;
+        }
+        
+        .menu-items-table img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .menu-items-table .action-buttons button {
+            padding: 5px 10px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .menu-items-table .edit-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .menu-items-table .delete-btn {
+            background-color: #F44336;
+            color: white;
+        }
+        
+        .admin-logout {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #F44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        /* Order Type Tabs */
+        .order-type-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .order-type-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            color: #777;
+            transition: all 0.3s ease;
+        }
+        
+        .order-type-tab.active {
+            color: var(--admin-color);
+            border-bottom-color: var(--admin-color);
+        }
+        
+        /* Daily Reset Button */
+        .daily-reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3); }
+            50% { box-shadow: 0 4px 25px rgba(245, 87, 108, 0.6); }
+        }
+        
+        .daily-reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+        
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 3000;
+            display: none;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-form {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 30px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 80vh;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .about-text h2 {
+                font-size: 2rem;
+            }
+            
+            .login-form {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-coffee"></i>
+                    <span>Brew Haven</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="main-nav-link">Home</a></li>
+                    <li><a href="#menu" class="main-nav-link">Menu</a></li>
+                    <li><a href="#about" class="main-nav-link">About</a></li>
+                    <li><a href="#locations" class="main-nav-link">Locations</a></li>
+                    <li><a href="#order" class="main-nav-link">Order Online</a></li>
+                    <li><a href="#events" class="main-nav-link">Events</a></li>
+                    <li><a href="#contact" class="main-nav-link">Contact</a></li>
+                    <li>
+                        <div class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                    <li><a href="#" id="adminLoginLink">Admin</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div id="mainContent">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Brew Haven</h1>
+                <p>Experience the perfect blend of premium coffee, cozy atmosphere, and exceptional service. Your journey to coffee paradise starts here.</p>
+                <a href="#menu" class="btn">Explore Our Menu</a>
+                <a href="#locations" class="btn btn-outline">Find a Location</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Brew Haven</h2>
+                    <p>We're more than just a coffee shop. We're a community, a workspace, and a haven for coffee lovers.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-award"></i>
+                        <h3>Premium Quality</h3>
+                        <p>We source only the finest beans from around the world, roasted to perfection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Expert Baristas</h3>
+                        <p>Our skilled baristas craft each cup with precision and passion.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-wifi"></i>
+                        <h3>Free WiFi</h3>
+                        <p>Stay connected with our high-speed internet while you enjoy your coffee.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Eco-Friendly</h3>
+                        <p>We're committed to sustainability with biodegradable cups and ethical sourcing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Menu</h2>
+                    <p>From classic brews to specialty drinks, we have something for every coffee lover.</p>
+                </div>
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="coffee">Coffee</button>
+                    <button class="filter-btn" data-filter="tea">Tea</button>
+                    <button class="filter-btn" data-filter="pastries">Pastries</button>
+                    <button class="filter-btn" data-filter="food">Food</button>
+                    <button class="filter-btn" data-filter="seasonal">Seasonal</button>
+                </div>
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Coffee Items -->
+                    <div class="menu-item" data-category="coffee">
+                        <div class="menu-img">
+                            <img src="/photo/f0655f2737da76be9b4ac435c65e3d9b.jpg" alt="Espresso">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Classic Espresso</h3>
+                            <p>A rich, full-bodied shot of our signature blend.</p>
+                            <div class="menu-footer">
+                                <span class="price">$3.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="coffee">
+                        <div class="menu-img">
+                            <img src="/photo/6a86c387495a30851e5843a582c7b6f2.jpg" alt="Cappuccino">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Cappuccino</h3>
+                            <p>Espresso with steamed milk foam and a sprinkle of cocoa.</p>
+                            <div class="menu-footer">
+                                <span class="price">$4.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="coffee">
+                        <div class="menu-img">
+                            <img src="/photo/cd9c46c324127c347798f53b7f55996c.jpg" alt="Latte">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Caramel Latte</h3>
+                            <p>Espresso with steamed milk and sweet caramel syrup.</p>
+                            <div class="menu-footer">
+                                <span class="price">$5.00</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="coffee">
+                        <div class="menu-img">
+                            <img src="/photo/d7233a04fd31b7c6e93a2f62fd454c78.jpg" alt="Mocha">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Chocolate Mocha</h3>
+                            <p>Espresso with steamed milk and rich chocolate.</p>
+                            <div class="menu-footer">
+                                <span class="price">$5.25</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="coffee">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1619534290210-7bf6b831c5a8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Americano">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Americano</h3>
+                            <p>Espresso diluted with hot water for a smooth taste.</p>
+                            <div class="menu-footer">
+                                <span class="price">$3.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="coffee">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1534402203291-49c5dba5daa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Macchiato">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag new">New</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Caramel Macchiato</h3>
+                            <p>Vanilla-flavored milk with espresso shots and caramel drizzle.</p>
+                            <div class="menu-footer">
+                                <span class="price">$5.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tea Items -->
+                    <div class="menu-item" data-category="tea">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1563911892437-1f6f3e7e8a6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Chai Latte">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Chai Latte</h3>
+                            <p>Spiced black tea with steamed milk and honey.</p>
+                            <div class="menu-footer">
+                                <span class="price">$4.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="tea">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Green Tea">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegan">Vegan</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Matcha Green Tea</h3>
+                            <p>Premium Japanese matcha whisked to perfection.</p>
+                            <div class="menu-footer">
+                                <span class="price">$4.25</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="tea">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Earl Grey">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Earl Grey Tea</h3>
+                            <p>Black tea infused with bergamot oil.</p>
+                            <div class="menu-footer">
+                                <span class="price">$3.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="tea">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1567704856280-905da9a4a9b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="London Fog">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>London Fog</h3>
+                            <p>Earl Grey tea with steamed milk and vanilla syrup.</p>
+                            <div class="menu-footer">
+                                <span class="price">$4.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pastry Items -->
+                    <div class="menu-item" data-category="pastries">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1529692710846-b4dc44681980?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Croissant">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Butter Croissant</h3>
+                            <p>Flaky, buttery pastry baked fresh daily.</p>
+                            <div class="menu-footer">
+                                <span class="price">$3.25</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="pastries">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1559311561-685c4d8a9c4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Blueberry Muffin">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Blueberry Muffin</h3>
+                            <p>Moist muffin bursting with fresh blueberries.</p>
+                            <div class="menu-footer">
+                                <span class="price">$3.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="pastries">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1596591606875-491f6b5f7e2e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Chocolate Croissant">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Chocolate Croissant</h3>
+                            <p>Buttery croissant filled with rich dark chocolate.</p>
+                            <div class="menu-footer">
+                                <span class="price">$4.25</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="pastries">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1559839744-4c2f8c2b0e48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Cinnamon Roll">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Cinnamon Roll</h3>
+                            <p>Soft, sweet roll with cinnamon and cream cheese frosting.</p>
+                            <div class="menu-footer">
+                                <span class="price">$4.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="pastries">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1596591606875-491f6b5f7e2e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Bagel">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Everything Bagel</h3>
+                            <p>Freshly baked bagel with sesame, poppy, garlic, and onion.</p>
+                            <div class="menu-footer">
+                                <span class="price">$3.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="pastries">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1559311561-685c4d8a9c4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Banana Bread">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Banana Bread</h3>
+                            <p>Moist banana bread with walnuts and a hint of vanilla.</p>
+                            <div class="menu-footer">
+                                <span class="price">$3.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Food Items -->
+                    <div class="menu-item" data-category="food">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80" alt="Avocado Toast">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegan">Vegan</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Avocado Toast</h3>
+                            <p>Whole grain toast topped with smashed avocado and cherry tomatoes.</p>
+                            <div class="menu-footer">
+                                <span class="price">$8.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="food">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Breakfast Sandwich">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Breakfast Sandwich</h3>
+                            <p>Egg, cheese, and your choice of bacon or sausage on a brioche bun.</p>
+                            <div class="menu-footer">
+                                <span class="price">$7.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="food">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80" alt="Caprese Sandwich">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Caprese Sandwich</h3>
+                            <p>Fresh mozzarella, tomatoes, and basil on ciabatta with pesto.</p>
+                            <div class="menu-footer">
+                                <span class="price">$8.25</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="food">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Caesar Salad">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Caesar Salad</h3>
+                            <p>Crisp romaine lettuce with parmesan, croutons, and Caesar dressing.</p>
+                            <div class="menu-footer">
+                                <span class="price">$7.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="food">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Quinoa Bowl">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegan">Vegan</span>
+                            <span class="menu-tag gluten-free">GF</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Mediterranean Quinoa Bowl</h3>
+                            <p>Quinoa with roasted vegetables, chickpeas, feta, and tahini dressing.</p>
+                            <div class="menu-footer">
+                                <span class="price">$9.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Seasonal Items -->
+                    <div class="menu-item" data-category="seasonal">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Pumpkin Spice Latte">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag new">New</span>
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Pumpkin Spice Latte</h3>
+                            <p>Our seasonal favorite with espresso, steamed milk, and pumpkin spice.</p>
+                            <div class="menu-footer">
+                                <span class="price">$5.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="seasonal">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Peppermint Mocha">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Peppermint Mocha</h3>
+                            <p>Chocolate espresso with steamed milk and peppermint syrup.</p>
+                            <div class="menu-footer">
+                                <span class="price">$5.50</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="seasonal">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1596591606875-491f6b5f7e2e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Gingerbread Latte">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Gingerbread Latte</h3>
+                            <p>Espresso with steamed milk and warm gingerbread spices.</p>
+                            <div class="menu-footer">
+                                <span class="price">$5.25</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" data-category="seasonal">
+                        <div class="menu-img">
+                            <img src="https://images.unsplash.com/photo-1559311561-685c4d8a9c4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Eggnog Latte">
+                        </div>
+                        <div class="menu-tags">
+                            <span class="menu-tag vegetarian">Veg</span>
+                        </div>
+                        <div class="menu-content">
+                            <h3>Eggnog Latte</h3>
+                            <p>Rich espresso with creamy eggnog and a sprinkle of nutmeg.</p>
+                            <div class="menu-footer">
+                                <span class="price">$5.75</span>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coffee Shop Interior">
+                    </div>
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Brew Haven was born from a simple love for exceptional coffee and community. Founded in 2010 by coffee enthusiasts Sarah and Michael Chen, our journey began with a single espresso machine and a dream to create a space where people could connect over great coffee.</p>
+                        <p>What started as a small neighborhood café has grown into a beloved local institution with multiple locations across the city. Despite our growth, we've stayed true to our core values: quality, sustainability, and community.</p>
+                        <p>At Brew Haven, we believe that coffee is more than just a beverage—it's a catalyst for connection, creativity, and conversation. Every cup we serve is a testament to our commitment to excellence and our passion for bringing people together.</p>
+                        <a href="#contact" class="btn">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Customers Say</h2>
+                    <p>Don't just take our word for it. Here's what our community has to say about Brew Haven.</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">The best coffee in town! I come here every morning before work, and the baristas remember my order. The atmosphere is perfect for both working and catching up with friends.</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Customer">
+                            </div>
+                            <div class="author-info">
+                                <h4>Jessica Miller</h4>
+                                <p>Regular Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">As a remote worker, I've tried every coffee shop in the city. Brew Haven stands out with its reliable WiFi, comfortable seating, and incredible coffee. It's my second office!</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Customer">
+                            </div>
+                            <div class="author-info">
+                                <h4>David Thompson</h4>
+                                <p>Freelance Designer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Their pastries are to die for! I always grab a croissant and a latte on my way to class. The staff is always friendly and the service is quick even during rush hours.</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Customer">
+                            </div>
+                            <div class="author-info">
+                                <h4>Emily Rodriguez</h4>
+                                <p>College Student</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Section -->
+        <section id="locations" class="locations">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Visit Our Locations</h2>
+                    <p>Find your nearest Brew Haven and experience our coffee culture firsthand.</p>
+                </div>
+                <div class="locations-grid">
+                    <div class="location-card">
+                        <div class="location-img">
+                            <img src="https://images.unsplash.com/photo-1559928394-4c2f8c2b0e48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Downtown Location">
+                        </div>
+                        <div class="location-content">
+                            <h3>Downtown</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Main Street, Downtown</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 6:30am - 8:00pm</p>
+                            <p><i class="fas fa-clock"></i> Sat-Sun: 7:00am - 9:00pm</p>
+                            <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="location-card">
+                        <div class="location-img">
+                            <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Riverside Location">
+                        </div>
+                        <div class="location-content">
+                            <h3>Riverside</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 456 River Road, Riverside</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 7:00am - 7:00pm</p>
+                            <p><i class="fas fa-clock"></i> Sat-Sun: 8:00am - 8:00pm</p>
+                            <p><i class="fas fa-phone"></i> (555) 987-6543</p>
+                        </div>
+                    </div>
+                    <div class="location-card">
+                        <div class="location-img">
+                            <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="University Location">
+                        </div>
+                        <div class="location-content">
+                            <h3>University District</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 789 Campus Drive, University District</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 6:00am - 10:00pm</p>
+                            <p><i class="fas fa-clock"></i> Sat-Sun: 7:00am - 11:00pm</p>
+                            <p><i class="fas fa-phone"></i> (555) 456-7890</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Online Section -->
+        <section id="order" class="order-online">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Order Online</h2>
+                    <p>Skip the line and have your favorite Brew Haven drinks and food ready for pickup or delivery.</p>
+                </div>
+                <div class="order-tabs">
+                    <div class="order-tab active" data-tab="pickup">Pickup</div>
+                    <div class="order-tab" data-tab="delivery">Delivery</div>
+                </div>
+                <div class="order-content">
+                    <div class="order-form active" id="pickup-form">
+                        <h3>Select Your Pickup Location</h3>
+                        <div class="form-group">
+                            <select id="pickupLocation">
+                                <option value="Downtown">Downtown - 123 Main Street</option>
+                                <option value="Riverside">Riverside - 456 River Road</option>
+                                <option value="University District">University District - 789 Campus Drive</option>
+                            </select>
+                        </div>
+                        
+                        <h3 style="margin-top: 30px;">Your Order</h3>
+                        <div class="order-items" id="pickupOrderItems">
+                            <p style="text-align: center; color: #666; padding: 20px;">Your cart is empty. Add items from the menu first.</p>
+                        </div>
+                        
+                        <div class="order-summary" id="pickupOrderSummary" style="display: none;">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="pickupSubtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span id="pickupTax">$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="pickupTotal">$0.00</span>
+                            </div>
+                            <button class="btn" style="margin-top: 20px; width: 100%;" id="placePickupOrder">Place Pickup Order</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-form" id="delivery-form">
+                        <h3>Enter Your Delivery Address</h3>
+                        <div class="form-group">
+                            <input type="text" id="deliveryName" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="deliveryPhone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="deliveryAddress" placeholder="Street Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="deliveryCity" placeholder="City" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="deliveryZip" placeholder="ZIP Code" required>
+                        </div>
+                        
+                        <h3 style="margin-top: 30px;">Your Order</h3>
+                        <div class="order-items" id="deliveryOrderItems">
+                            <p style="text-align: center; color: #666; padding: 20px;">Your cart is empty. Add items from the menu first.</p>
+                        </div>
+                        
+                        <div class="order-summary" id="deliveryOrderSummary" style="display: none;">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="deliverySubtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Delivery Fee</span>
+                                <span>$2.99</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span id="deliveryTax">$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="deliveryTotal">$0.00</span>
+                            </div>
+                            <button class="btn" style="margin-top: 20px; width: 100%;" id="placeDeliveryOrder">Place Delivery Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="events">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Upcoming Events</h2>
+                    <p>Join us for special events, workshops, and community gatherings at Brew Haven.</p>
+                </div>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-img">
+                            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coffee Tasting">
+                        </div>
+                        <div class="event-content">
+                            <span class="event-date">June 15, 2023</span>
+                            <h3>Coffee Tasting Workshop</h3>
+                            <p>Join our head barista for an interactive coffee tasting experience. Learn about different brewing methods and flavor profiles.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-img">
+                            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Open Mic Night">
+                        </div>
+                        <div class="event-content">
+                            <span class="event-date">June 22, 2023</span>
+                            <h3>Open Mic Night</h3>
+                            <p>Showcase your talent or enjoy performances from local musicians, poets, and comedians. Sign-ups start at 6:30 PM.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-img">
+                            <img src="https://images.unsplash.com/photo-1559839744-432bc93a6678?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Latte Art Class">
+                        </div>
+                        <div class="event-content">
+                            <span class="event-date">June 29, 2023</span>
+                            <h3>Latte Art Masterclass</h3>
+                            <p>Learn the basics of latte art from our expert baristas. All materials provided, and you'll get to drink your creations!</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Have questions or feedback? We'd love to hear from you.</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <p>Whether you have a question about our coffee, want to host an event, or just want to say hello, we're here to help.</p>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>123 Main Street, Downtown<br>Anytown, USA 12345</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>(555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>hello@brewhaven.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Hours</h4>
+                                <p>Mon-Fri: 6:30am - 8:00pm<br>Sat-Sun: 7:00am - 9:00pm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <div class="container">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for exclusive offers, new menu items, and upcoming events.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>About Brew Haven</h3>
+                        <p>We're passionate about bringing you the finest coffee experience in a warm, welcoming atmosphere.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#home" class="main-nav-link">Home</a></li>
+                            <li><a href="#menu" class="main-nav-link">Menu</a></li>
+                            <li><a href="#about" class="main-nav-link">About Us</a></li>
+                            <li><a href="#locations" class="main-nav-link">Locations</a></li>
+                            <li><a href="#order" class="main-nav-link">Order Online</a></li>
+                            <li><a href="#events" class="main-nav-link">Events</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Our Menu</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Coffee</a></li>
+                            <li><a href="#">Tea</a></li>
+                            <li><a href="#">Pastries</a></li>
+                            <li><a href="#">Breakfast</a></li>
+                            <li><a href="#">Lunch</a></li>
+                            <li><a href="#">Seasonal Specials</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact Us</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Main Street, Downtown</li>
+                            <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                            <li><i class="fas fa-envelope"></i> hello@brewhaven.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2023 Brew Haven. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="cart-checkout">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="admin-login" id="adminLogin">
+        <div class="login-form">
+            <h2>Admin Login</h2>
+            <div class="error-message" id="loginError"></div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-header">
+            <div class="container">
+                <h1>Brew Haven Admin Dashboard</h1>
+                <button class="admin-logout" id="adminLogout">Logout</button>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="admin-nav">
+                <button class="admin-nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="admin-nav-btn" data-section="orders">Orders</button>
+                <button class="admin-nav-btn" data-section="menu">Menu Management</button>
+            </div>
+            
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <div class="admin-section active" id="dashboard-section">
+                    <h2>Dashboard Overview</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3 id="totalOrdersCount">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-dollar-sign"></i>
+                            <h3 id="totalRevenueCount">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>187</h3>
+                            <p>Customers</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-coffee"></i>
+                            <h3>32</h3>
+                            <p>Menu Items</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Daily Reset Button -->
+                    <div style="text-align: center; margin: 30px 0;">
+                        <button class="daily-reset-btn" onclick="clearDailyOrders()">
+                            <i class="fas fa-trash-alt"></i> Clear All Daily Orders
+                        </button>
+                        <p style="color: white; margin-top: 10px; font-size: 14px;">
+                            <i class="fas fa-info-circle"></i> Click to clear all orders before end of day
+                        </p>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Recent Orders</h3>
+                    <div class="orders-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Type</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentOrdersTableBody">
+                                <!-- Orders will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Orders Section -->
+                <div class="admin-section" id="orders-section">
+                    <h2>Orders Management</h2>
+                    
+                    <div class="order-type-tabs">
+                        <div class="order-type-tab active" data-type="all">All Orders</div>
+                        <div class="order-type-tab" data-type="online">Online Orders</div>
+                        <div class="order-type-tab" data-type="inshop">In-Shop Orders</div>
+                    </div>
+                    
+                    <div class="orders-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Type</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Menu Management Section -->
+                <div class="admin-section" id="menu-section">
+                    <h2>Menu Management</h2>
+                    
+                    <div class="menu-management">
+                        <h3>Add New Menu Item</h3>
+                        <form class="menu-form" id="addMenuItemForm">
+                            <div class="form-group">
+                                <label for="itemName">Item Name</label>
+                                <input type="text" id="itemName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemDescription">Description</label>
+                                <input type="text" id="itemDescription" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemPrice">Price ($)</label>
+                                <input type="number" id="itemPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemCategory">Category</label>
+                                <select id="itemCategory" required>
+                                    <option value="coffee">Coffee</option>
+                                    <option value="tea">Tea</option>
+                                    <option value="pastries">Pastries</option>
+                                    <option value="food">Food</option>
+                                    <option value="seasonal">Seasonal</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemImage">Image URL</label>
+                                <input type="text" id="itemImage" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemTags">Tags (comma separated)</label>
+                                <input type="text" id="itemTags" placeholder="vegetarian, vegan, gluten-free, new">
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="submit">Add Menu Item</button>
+                            </div>
+                        </form>
+                        
+                        <h3 style="margin-top: 40px;">Current Menu Items</h3>
+                        <table class="menu-items-table" id="menuItemsTable">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Tags</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Espresso"></td>
+                                    <td>Classic Espresso</td>
+                                    <td>Coffee</td>
+                                    <td>$3.50</td>
+                                    <td></td>
+                                    <td>
+                                        <button class="edit-btn">Edit</button>
+                                        <button class="delete-btn">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://images.unsplash.com/photo-1567704856280-905da9a4a9b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Cappuccino"></td>
+                                    <td>Cappuccino</td>
+                                    <td>Coffee</td>
+                                    <td>$4.50</td>
+                                    <td>Vegetarian</td>
+                                    <td>
+                                        <button class="edit-btn">Edit</button>
+                                        <button class="delete-btn">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://images.unsplash.com/photo-1534778201976-2fdd347fefab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Latte"></td>
+                                    <td>Caramel Latte</td>
+                                    <td>Coffee</td>
+                                    <td>$5.00</td>
+                                    <td></td>
+                                    <td>
+                                        <button class="edit-btn">Edit</button>
+                                        <button class="delete-btn">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://images.unsplash.com/photo-1517668808815-6e8cbc8f5df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mocha"></td>
+                                    <td>Chocolate Mocha</td>
+                                    <td>Coffee</td>
+                                    <td>$5.25</td>
+                                    <td>Vegetarian</td>
+                                    <td>
+                                        <button class="edit-btn">Edit</button>
+                                        <button class="delete-btn">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://images.unsplash.com/photo-1619534290210-7bf6b831c5a8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Americano"></td>
+                                    <td>Americano</td>
+                                    <td>Coffee</td>
+                                    <td>$3.75</td>
+                                    <td></td>
+                                    <td>
+                                        <button class="edit-btn">Edit</button>
+                                        <button class="delete-btn">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast"></div>
+
+    <script>
+        // Data storage
+        let cart = [];
+        let cartTotal = 0;
+        let orders = [];
+        let orderIdCounter = 10000;
+        
+        // DOM elements
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotalElement = document.getElementById('cartTotal');
+        
+        // Open/close cart
+        cartIcon.addEventListener('click', () => {
+            cartSidebar.classList.add('open');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+        });
+        
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const menuItem = this.closest('.menu-item');
+                const itemName = menuItem.querySelector('h3').textContent;
+                const itemPrice = parseFloat(menuItem.querySelector('.price').textContent.replace('$', ''));
+                const itemImg = menuItem.querySelector('img').src;
+                
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.name === itemName);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        name: itemName,
+                        price: itemPrice,
+                        quantity: 1,
+                        img: itemImg
+                    });
+                }
+                
+                updateCart();
+                updateOrderForms();
+                
+                // Show feedback
+                this.textContent = 'Added!';
+                this.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.style.backgroundColor = '';
+                }, 1000);
+            });
+        });
+        
+        // Update cart display
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart total
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartTotalElement.textContent = `$${cartTotal.toFixed(2)}`;
+            
+            // Update cart items display
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                            <div class="cart-item-quantity">
+                                <button class="decrease-quantity" data-name="${item.name}">-</button>
+                                <input type="text" value="${item.quantity}" readonly>
+                                <button class="increase-quantity" data-name="${item.name}">+</button>
+                            </div>
+                        </div>
+                        <button class="cart-remove" data-name="${item.name}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.decrease-quantity').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const itemName = this.getAttribute('data-name');
+                        const cartItem = cart.find(item => item.name === itemName);
+                        if (cartItem && cartItem.quantity > 1) {
+                            cartItem.quantity -= 1;
+                            updateCart();
+                            updateOrderForms();
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.increase-quantity').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const itemName = this.getAttribute('data-name');
+                        const cartItem = cart.find(item => item.name === itemName);
+                        if (cartItem) {
+                            cartItem.quantity += 1;
+                            updateCart();
+                            updateOrderForms();
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.cart-remove').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const itemName = this.getAttribute('data-name');
+                        cart = cart.filter(item => item.name !== itemName);
+                        updateCart();
+                        updateOrderForms();
+                    });
+                });
+            }
+        }
+        
+        // Update order forms with cart items
+        function updateOrderForms() {
+            const pickupOrderItems = document.getElementById('pickupOrderItems');
+            const deliveryOrderItems = document.getElementById('deliveryOrderItems');
+            
+            if (cart.length === 0) {
+                pickupOrderItems.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Your cart is empty. Add items from the menu first.</p>';
+                deliveryOrderItems.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Your cart is empty. Add items from the menu first.</p>';
+                document.getElementById('pickupOrderSummary').style.display = 'none';
+                document.getElementById('deliveryOrderSummary').style.display = 'none';
+            } else {
+                const orderItemsHtml = cart.map(item => `
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Quantity: ${item.quantity}</p>
+                        </div>
+                        <div class="order-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                `).join('');
+                
+                pickupOrderItems.innerHTML = orderItemsHtml;
+                deliveryOrderItems.innerHTML = orderItemsHtml;
+                
+                // Update totals
+                const subtotal = cartTotal;
+                const tax = subtotal * 0.08;
+                const deliveryTotal = subtotal + 2.99 + tax;
+                
+                document.getElementById('pickupSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+                document.getElementById('pickupTax').textContent = `$${tax.toFixed(2)}`;
+                document.getElementById('pickupTotal').textContent = `$${(subtotal + tax).toFixed(2)}`;
+                
+                document.getElementById('deliverySubtotal').textContent = `$${subtotal.toFixed(2)}`;
+                document.getElementById('deliveryTax').textContent = `$${tax.toFixed(2)}`;
+                document.getElementById('deliveryTotal').textContent = `$${deliveryTotal.toFixed(2)}`;
+                
+                document.getElementById('pickupOrderSummary').style.display = 'block';
+                document.getElementById('deliveryOrderSummary').style.display = 'block';
+            }
+        }
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Menu filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Filter menu items
+                const filter = btn.getAttribute('data-filter');
+                menuItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Order tabs functionality
+        const orderTabs = document.querySelectorAll('.order-tab');
+        const orderForms = document.querySelectorAll('.order-form');
+        
+        orderTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab
+                orderTabs.forEach(tab => tab.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding form
+                const tabId = tab.getAttribute('data-tab');
+                orderForms.forEach(form => {
+                    if (form.id === tabId + '-form') {
+                        form.classList.add('active');
+                    } else {
+                        form.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Place pickup order
+        document.getElementById('placePickupOrder').addEventListener('click', function() {
+            if (cart.length === 0) return;
+            
+            const location = document.getElementById('pickupLocation').value;
+            const orderId = `#${orderIdCounter++}`;
+            const orderTotal = parseFloat(document.getElementById('pickupTotal').textContent.replace('$', ''));
+            
+            const order = {
+                id: orderId,
+                type: 'online',
+                subType: 'pickup',
+                customer: 'Guest Customer',
+                location: location,
+                items: cart.map(item => `${item.name} x${item.quantity}`).join(', '),
+                date: new Date().toLocaleDateString(),
+                total: orderTotal,
+                status: 'pending'
+            };
+            
+            orders.push(order);
+            updateAdminOrders();
+            
+            alert(`Pickup order ${orderId} placed successfully! Your order will be ready at ${location}.`);
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+            updateOrderForms();
+            cartSidebar.classList.remove('open');
+        });
+        
+        // Place delivery order
+        document.getElementById('placeDeliveryOrder').addEventListener('click', function() {
+            if (cart.length === 0) return;
+            
+            const name = document.getElementById('deliveryName').value;
+            const phone = document.getElementById('deliveryPhone').value;
+            const address = document.getElementById('deliveryAddress').value;
+            const city = document.getElementById('deliveryCity').value;
+            const zip = document.getElementById('deliveryZip').value;
+            
+            if (!name || !phone || !address || !city || !zip) {
+                alert('Please fill in all delivery information fields.');
+                return;
+            }
+            
+            const orderId = `#${orderIdCounter++}`;
+            const orderTotal = parseFloat(document.getElementById('deliveryTotal').textContent.replace('$', ''));
+            
+            const order = {
+                id: orderId,
+                type: 'online',
+                subType: 'delivery',
+                customer: name,
+                phone: phone,
+                address: `${address}, ${city}, ${zip}`,
+                items: cart.map(item => `${item.name} x${item.quantity}`).join(', '),
+                date: new Date().toLocaleDateString(),
+                total: orderTotal,
+                status: 'pending'
+            };
+            
+            orders.push(order);
+            updateAdminOrders();
+            
+            alert(`Delivery order ${orderId} placed successfully! Your order will be delivered to ${address}.`);
+            
+            // Clear cart and form
+            cart = [];
+            updateCart();
+            updateOrderForms();
+            cartSidebar.classList.remove('open');
+            
+            // Clear form fields
+            document.getElementById('deliveryName').value = '';
+            document.getElementById('deliveryPhone').value = '';
+            document.getElementById('deliveryAddress').value = '';
+            document.getElementById('deliveryCity').value = '';
+            document.getElementById('deliveryZip').value = '';
+        });
+        
+        // Cart checkout for in-shop orders
+        document.querySelector('.cart-checkout').addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+            } else {
+                const orderId = `#${orderIdCounter++}`;
+                const orderTotal = cartTotal;
+                
+                const order = {
+                    id: orderId,
+                    type: 'inshop',
+                    customer: 'Walk-in Customer',
+                    items: cart.map(item => `${item.name} x${item.quantity}`).join(', '),
+                    date: new Date().toLocaleDateString(),
+                    total: orderTotal,
+                    status: 'completed'
+                };
+                
+                orders.push(order);
+                updateAdminOrders();
+                
+                alert(`In-shop order ${orderId} completed! Thank you for your purchase.`);
+                cart = [];
+                updateCart();
+                updateOrderForms();
+                cartSidebar.classList.remove('open');
+            }
+        });
+        
+        // Update admin orders display
+        function updateAdminOrders() {
+            updateRecentOrders();
+            updateAllOrders();
+            updateStats();
+        }
+        
+        function updateRecentOrders() {
+            const tbody = document.getElementById('recentOrdersTableBody');
+            const recentOrders = orders.slice(-5).reverse();
+            
+            tbody.innerHTML = recentOrders.map(order => `
+                <tr>
+                    <td>${order.id}</td>
+                    <td>
+                        <span class="order-type-badge ${order.type}">
+                            ${order.type === 'online' ? 'Online' : 'In-Shop'}
+                        </span>
+                    </td>
+                    <td>${order.customer}</td>
+                    <td>${order.date}</td>
+                    <td>$${order.total.toFixed(2)}</td>
+                    <td><span class="status-badge ${order.status}">${order.status}</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        function updateAllOrders() {
+            const tbody = document.getElementById('ordersTableBody');
+            
+            tbody.innerHTML = orders.map(order => `
+                <tr>
+                    <td>${order.id}</td>
+                    <td>
+                        <span class="order-type-badge ${order.type}">
+                            ${order.type === 'online' ? 'Online' : 'In-Shop'}
+                        </span>
+                        ${order.subType ? `<span class="order-type-badge ${order.subType}">${order.subType}</span>` : ''}
+                    </td>
+                    <td>${order.customer}</td>
+                    <td>${order.items}</td>
+                    <td>${order.date}</td>
+                    <td>$${order.total.toFixed(2)}</td>
+                    <td><span class="status-badge ${order.status}">${order.status}</span></td>
+                    <td>
+                        <button class="edit-btn" onclick="updateOrderStatus('${order.id}')">Update</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function updateStats() {
+            const totalOrders = orders.length;
+            const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+            
+            // Animate number changes
+            animateValue('totalOrdersCount', parseInt(document.getElementById('totalOrdersCount').textContent), totalOrders, 1000);
+            animateValue('totalRevenueCount', parseInt(document.getElementById('totalRevenueCount').textContent.replace('$', '')), totalRevenue, 1000, true);
+        }
+        
+        // Animate counting numbers
+        function animateValue(id, start, end, duration, isCurrency = false) {
+            const element = document.getElementById(id);
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                
+                if (isCurrency) {
+                    element.textContent = `$${Math.floor(current).toLocaleString()}`;
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+        
+        function updateOrderStatus(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                const newStatus = prompt(`Update status for order ${orderId}:`, order.status);
+                if (newStatus && ['pending', 'completed', 'cancelled'].includes(newStatus)) {
+                    order.status = newStatus;
+                    updateAdminOrders();
+                    alert(`Order ${orderId} status updated to ${newStatus}`);
+                }
+            }
+        }
+        
+        // Order type tabs in admin
+        document.querySelectorAll('.order-type-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.order-type-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const type = this.getAttribute('data-type');
+                const tbody = document.getElementById('ordersTableBody');
+                
+                let filteredOrders = orders;
+                if (type !== 'all') {
+                    filteredOrders = orders.filter(order => order.type === type);
+                }
+                
+                tbody.innerHTML = filteredOrders.map(order => `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>
+                            <span class="order-type-badge ${order.type}">
+                                ${order.type === 'online' ? 'Online' : 'In-Shop'}
+                            </span>
+                            ${order.subType ? `<span class="order-type-badge ${order.subType}">${order.subType}</span>` : ''}
+                        </td>
+                        <td>${order.customer}</td>
+                        <td>${order.items}</td>
+                        <td>${order.date}</td>
+                        <td>$${order.total.toFixed(2)}</td>
+                        <td><span class="status-badge ${order.status}">${order.status}</span></td>
+                        <td>
+                            <button class="edit-btn" onclick="updateOrderStatus('${order.id}')">Update</button>
+                        </td>
+                    </tr>
+                `).join('');
+            });
+        });
+        
+        // Show notification toast
+        function showNotification(message, type = 'success') {
+            const toast = document.getElementById('notificationToast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            
+            if (type === 'success') {
+                toast.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            } else if (type === 'warning') {
+                toast.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';
+            }
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Clear all daily orders
+        function clearDailyOrders() {
+            if (confirm('Are you sure you want to clear all orders? This action cannot be undone.')) {
+                const orderCount = orders.length;
+                orders = [];
+                updateAdminOrders();
+                
+                showNotification(`✅ Successfully cleared ${orderCount} orders. Ready for tomorrow!`, 'success');
+                
+                // Reset order counter
+                orderIdCounter = 10000;
+                
+                // Add animation effect
+                document.querySelectorAll('.orders-table').forEach(table => {
+                    table.style.animation = 'fadeOut 0.5s ease-out';
+                    setTimeout(() => {
+                        table.style.animation = 'slideUp 0.7s ease-out';
+                    }, 500);
+                });
+            }
+        }
+        
+        // Check if it's end of day (optional - runs every minute)
+        function checkEndOfDay() {
+            const now = new Date();
+            const hour = now.getHours();
+            
+            // Show reminder at 10 PM
+            if (hour === 22 && now.getMinutes() === 0) {
+                showNotification('⏰ Reminder: Don\'t forget to clear daily orders!', 'warning');
+            }
+        }
+        
+        // Run end of day check every minute
+        setInterval(checkEndOfDay, 60000);
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navLinks = document.querySelector('.nav-links');
+                    if (window.innerWidth <= 768 && navLinks.style.display === 'flex') {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+        
+        // Form submissions
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            this.reset();
+        });
+        
+        // Admin Login
+        const adminLoginLink = document.getElementById('adminLoginLink');
+        const adminLogin = document.getElementById('adminLogin');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const loginError = document.getElementById('loginError');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const adminLogout = document.getElementById('adminLogout');
+        const mainContent = document.getElementById('mainContent');
+        
+        adminLoginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            adminLogin.classList.add('active');
+        });
+        
+        adminLoginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Check credentials
+            if (username === 'SRENG' && password === '123456789') {
+                // Successful login
+                adminLogin.classList.remove('active');
+                adminDashboard.classList.add('active');
+                loginError.textContent = '';
+                
+                // Hide main content and show admin dashboard
+                mainContent.style.display = 'none';
+                
+                // Update admin data
+                updateAdminOrders();
+                
+                // Reset form
+                this.reset();
+            } else {
+                // Failed login
+                loginError.textContent = 'Invalid username or password';
+            }
+        });
+        
+        // Admin Logout
+        adminLogout.addEventListener('click', function() {
+            adminDashboard.classList.remove('active');
+            
+            // Show main content again
+            mainContent.style.display = 'block';
+        });
+        
+        // Admin Navigation
+        const adminNavBtns = document.querySelectorAll('.admin-nav-btn');
+        const adminSections = document.querySelectorAll('.admin-section');
+        
+        adminNavBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                adminNavBtns.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.getAttribute('data-section') + '-section';
+                adminSections.forEach(section => {
+                    if (section.id === sectionId) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Add Menu Item Form
+        const addMenuItemForm = document.getElementById('addMenuItemForm');
+        const menuGrid = document.getElementById('menuGrid');
+        const menuItemsTable = document.getElementById('menuItemsTable');
+        
+        addMenuItemForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const itemName = document.getElementById('itemName').value;
+            const itemDescription = document.getElementById('itemDescription').value;
+            const itemPrice = document.getElementById('itemPrice').value;
+            const itemCategory = document.getElementById('itemCategory').value;
+            const itemImage = document.getElementById('itemImage').value;
+            const itemTags = document.getElementById('itemTags').value;
+            
+            // Create tags HTML
+            let tagsHtml = '';
+            if (itemTags) {
+                const tags = itemTags.split(',').map(tag => tag.trim());
+                tagsHtml = '<div class="menu-tags">';
+                tags.forEach(tag => {
+                    if (tag === 'vegetarian') {
+                        tagsHtml += '<span class="menu-tag vegetarian">Veg</span>';
+                    } else if (tag === 'vegan') {
+                        tagsHtml += '<span class="menu-tag vegan">Vegan</span>';
+                    } else if (tag === 'gluten-free') {
+                        tagsHtml += '<span class="menu-tag gluten-free">GF</span>';
+                    } else if (tag === 'new') {
+                        tagsHtml += '<span class="menu-tag new">New</span>';
+                    }
+                });
+                tagsHtml += '</div>';
+            }
+            
+            // Create new menu item for the menu grid
+            const newMenuItem = document.createElement('div');
+            newMenuItem.className = 'menu-item';
+            newMenuItem.setAttribute('data-category', itemCategory);
+            newMenuItem.innerHTML = `
+                <div class="menu-img">
+                    <img src="${itemImage}" alt="${itemName}">
+                </div>
+                ${tagsHtml}
+                <div class="menu-content">
+                    <h3>${itemName}</h3>
+                    <p>${itemDescription}</p>
+                    <div class="menu-footer">
+                        <span class="price">$${itemPrice}</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+            
+            // Add to menu grid
+            menuGrid.appendChild(newMenuItem);
+            
+            // Add event listener to the new add to cart button
+            newMenuItem.querySelector('.add-to-cart').addEventListener('click', function() {
+                const menuItem = this.closest('.menu-item');
+                const itemName = menuItem.querySelector('h3').textContent;
+                const itemPrice = parseFloat(menuItem.querySelector('.price').textContent.replace('$', ''));
+                const itemImg = menuItem.querySelector('img').src;
+                
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.name === itemName);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        name: itemName,
+                        price: itemPrice,
+                        quantity: 1,
+                        img: itemImg
+                    });
+                }
+                
+                updateCart();
+                updateOrderForms();
+                
+                // Show feedback
+                this.textContent = 'Added!';
+                this.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.style.backgroundColor = '';
+                }, 1000);
+            });
+            
+            // Create new row for the admin menu table
+            const tagsText = itemTags ? itemTags.split(',').map(tag => tag.trim()).join(', ') : '';
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><img src="${itemImage}" alt="${itemName}"></td>
+                <td>${itemName}</td>
+                <td>${itemCategory.charAt(0).toUpperCase() + itemCategory.slice(1)}</td>
+                <td>$${itemPrice}</td>
+                <td>${tagsText}</td>
+                <td>
+                    <button class="edit-btn">Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </td>
+            `;
+            
+            // Add to menu items table
+            menuItemsTable.querySelector('tbody').appendChild(newRow);
+            
+            // Add event listeners to the new edit and delete buttons
+            newRow.querySelector('.edit-btn').addEventListener('click', function() {
+                alert(`Edit functionality for ${itemName} would be implemented here.`);
+            });
+            
+            newRow.querySelector('.delete-btn').addEventListener('click', function() {
+                if (confirm(`Are you sure you want to delete ${itemName}?`)) {
+                    // Remove from table
+                    this.closest('tr').remove();
+                    
+                    // Remove from menu grid
+                    const menuItems = document.querySelectorAll('.menu-item');
+                    menuItems.forEach(item => {
+                        if (item.querySelector('h3').textContent === itemName) {
+                            item.remove();
+                        }
+                    });
+                    
+                    alert(`${itemName} has been deleted.`);
+                }
+            });
+            
+            // Show success message
+            alert(`Menu item "${itemName}" has been added successfully!`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Close login modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === adminLogin) {
+                adminLogin.classList.remove('active');
+            }
+        });
+        
+        // Main navigation links - handle switching between admin and main site
+        document.querySelectorAll('.main-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // If we're in admin mode, switch back to main site
+                if (adminDashboard.classList.contains('active')) {
+                    adminDashboard.classList.remove('active');
+                    mainContent.style.display = 'block';
+                }
+                
+                // Navigate to the section
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize with some sample orders
+        function initializeSampleOrders() {
+            const sampleOrders = [
+                // {
+                //     id: '#12345',
+                //     type: 'online',
+                //     subType: 'pickup',
+                //     customer: 'John Smith',
+                //     location: 'Downtown',
+                //     items: 'Espresso x1, Croissant x1',
+                //     date: new Date().toLocaleDateString(),
+                //     total: 6.75,
+                //     status: 'completed'
+                // },
+                // {
+                //     id: '#12346',
+                //     type: 'online',
+                //     subType: 'delivery',
+                //     customer: 'Sarah Johnson',
+                //     address: '123 Main St, Anytown',
+                //     items: 'Latte x1, Muffin x1',
+                //     date: new Date().toLocaleDateString(),
+                //     total: 8.75,
+                //     status: 'completed'
+                // },
+                // {
+                //     id: '#12347',
+                //     type: 'inshop',
+                //     customer: 'Walk-in Customer',
+                //     items: 'Cappuccino x2',
+                //     date: new Date().toLocaleDateString(),
+                //     total: 9.00,
+                //     status: 'completed'
+                // }
+            ];
+            
+            orders = sampleOrders;
+            orderIdCounter = 12348;
+        }
+        
+        // Initialize sample orders on page load
+        initializeSampleOrders();
+        
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
